@@ -1,0 +1,13 @@
+<div class="card">
+    <div class="card-body">
+        <ul class="list-group">
+            <li *ngFor="let todo of todoArr" class="list-group-item align-items-center d-flex justify-content-between">
+                {{todo.title}}
+                <div>
+                    <button mat-raised-button color="primary" (click)="onEdit(todo)" class="mr-3">Edit</button>
+                    <button mat-raised-button color="warn" (click)="onRemove(todo)">Delete</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <app-post-fo></app-post-fo>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-3 mb-3" *ngFor="let postObj of postArr">
+            <app-post-ca [postObj]="postObj"></app-post-ca>
+        </div>
+    </div>
+</div>

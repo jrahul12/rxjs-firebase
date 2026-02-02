@@ -1,0 +1,12 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-4">
+            <app-std-form (stdEmit)="onAdd($event)"
+            (onUpdateEmit)="onUpdate($event)"
+            ></app-std-form>
+        </div>
+        <div class="col-8">
+            <app-std-card (removeStd)="onRemove($event)" [stdArr]="stdArr"></app-std-card>
+        </div>
+    </div>
+</div>

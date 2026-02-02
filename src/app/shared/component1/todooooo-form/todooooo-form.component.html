@@ -1,0 +1,15 @@
+<div class="card">
+    <div class="card-body">
+        <form [formGroup]="todoForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="title">title</label>
+                <input formControlName="title" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Todo</button>
+                <button *ngIf="isInEditMode" (click)="onUpdate()" type="button" mat-raised-button color="accent"
+                    class="w-100">Update Todo</button>
+            </div>
+        </form>
+    </div>
+</div>
