@@ -16,6 +16,7 @@ import { TodoooooCardComponent } from './shared/component1/todooooo-card/todoooo
 import { PostDaComponent } from './shared/component3/post-da/post-da.component';
 import { PostFoComponent } from './shared/component3/post-fo/post-fo.component';
 import { PostCaComponent } from './shared/component3/post-ca/post-ca.component';
+import { MatSnackBarModule } from "@angular/material/snack-bar";
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { PostCaComponent } from './shared/component3/post-ca/post-ca.component';
     FormsModule,
     ReactiveFormsModule,
     AppMaterialModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatSnackBarModule
   ],
   providers: [],
   bootstrap: [AppComponent]

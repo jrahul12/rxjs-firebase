@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PostService } from '../../service/post.service';
 import { Ipost } from '../../model/std';
+import { SnackBarService } from '../../service/snack-bar.service';
 
 @Component({
   selector: 'app-post-da',
@@ -11,7 +12,9 @@ export class PostDaComponent implements OnInit {
 
   postArr: Ipost[] = []
 
-  constructor(private _service: PostService) { }
+  constructor(private _service: PostService,
+    private _snackBar: SnackBarService
+  ) { }
 
   ngOnInit(): void {
     this.fetchAll()
@@ -29,6 +32,7 @@ export class PostDaComponent implements OnInit {
   onAdd() {
     this._service.addObs.subscribe(res => {
       this.postArr.unshift(res)
+      this._snackBar.snackBar(`Post Added SuccessFully With Name ${res.title}`)
     })
   }
 
@@ -37,6 +41,7 @@ export class PostDaComponent implements OnInit {
       let value = this.postArr.findIndex(p => p.id === res)
       if (value > -1) {
         this.postArr.splice(value, 1)
+        this._snackBar.snackBar(`Post Removed SuccessFully ${res}`)
       }
     })
   }
@@ -45,6 +50,7 @@ export class PostDaComponent implements OnInit {
     this._service.updateObs.subscribe(data => {
       let getIndex = this.postArr.findIndex(p => p.id === data.id)
       this.postArr[getIndex] = data
+      this._snackBar.snackBar(`Post Updated SuccessFully with Name ${data.title}`)
     })
   }
 }

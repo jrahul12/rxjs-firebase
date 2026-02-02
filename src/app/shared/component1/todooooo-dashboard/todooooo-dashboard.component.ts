@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TodooooooService } from '../../service/todoooooo.service';
 import { Itodoooooo } from '../../model/std';
+import { SnackBarService } from '../../service/snack-bar.service';
 
 @Component({
   selector: 'app-todooooo-dashboard',
@@ -11,7 +12,9 @@ export class TodoooooDashboardComponent implements OnInit {
 
   todosArr: Itodoooooo[] = []
 
-  constructor(private _todos: TodooooooService) { }
+  constructor(private _todos: TodooooooService,
+    private _snackBar: SnackBarService
+  ) { }
 
   ngOnInit(): void {
     this.fetchData()
@@ -27,6 +30,7 @@ export class TodoooooDashboardComponent implements OnInit {
   onAdd() {
     this._todos.addObs$.subscribe(res => {
       this.todosArr.unshift(res)
+      this._snackBar.snackBar(`Todo Added With Name ${res.title}`)
     })
   }
   onRemove() {
@@ -34,6 +38,7 @@ export class TodoooooDashboardComponent implements OnInit {
       let value = this.todosArr.findIndex(t => t.id === res)
       if (value > -1) {
         this.todosArr.splice(value, 1)
+        this._snackBar.snackBar(`Todo Removed With Id ${res}`)
       }
     })
   }
@@ -42,6 +47,7 @@ export class TodoooooDashboardComponent implements OnInit {
     this._todos.updateObs$.subscribe(res => {
       let ind = this.todosArr.findIndex(t => t.id === res.id);
       this.todosArr[ind] = res
+      this._snackBar.snackBar(`Todo Updated SuccessFully with Name ${res.title}`)
     })
   }
 
